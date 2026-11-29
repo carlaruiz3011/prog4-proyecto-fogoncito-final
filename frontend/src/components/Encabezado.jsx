@@ -2,15 +2,17 @@ import React from 'react';
 
 const Encabezado = () => {
     return (
-        <header>
+        <header style={{ borderBottom: 'none' }}>
             <div className="logo">
-                <span className="logo-icon" aria-hidden="true">🔥</span>
-                <h1>FOGONCITO ADMIN</h1>
+                <span className="logo-icon">🔥</span>
+                <h1 style={{ background: 'linear-gradient(to right, #ef4444, #facc15)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                    FOGONCITO
+                </h1>
             </div>
             <nav>
-                <ul>
-                    <li><a href="#" className="nav-link" aria-current="page">Productos</a></li>
-                </ul>
+                <a href="#" className="btn-header" style={{ borderRadius: '20px', padding: '10px 20px', color: 'white', border: '1px solid #333' }}>
+                    🛒 Mi pedido
+                </a>
             </nav>
         </header>
     );
