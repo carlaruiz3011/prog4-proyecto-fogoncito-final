@@ -11,8 +11,46 @@ app.use(express.json()); // Vital para leer los datos de los formularios (req.bo
 
 // Base de datos en memoria (Array)
 let productos = [
-    { id: "1", nombre: "Hamburguesa Clásica", precio: 3500, categoria: "Hamburguesas" },
-    { id: "2", nombre: "Coca Cola 500ml", precio: 1500, categoria: "Bebidas" }
+    { 
+        id: "1", 
+        nombre: "2 Cheese Fogon Simple", 
+        precio: 17500, 
+        categoria: "Promociones", 
+        descripcion: "2 hamburguesas Cheese Fogon simple con papas incluidas",
+        imagen: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "2", 
+        nombre: "2 Cheese Fogon Doble", 
+        precio: 22500, 
+        categoria: "Promociones", 
+        descripcion: "2 hamburguesas Cheese Fogon doble con papas incluidas",
+        imagen: "https://images.unsplash.com/photo-1594212699903-ec8a3ec50c3f?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "3", 
+        nombre: "2 House Burguer Simple", 
+        precio: 18000, 
+        categoria: "Promociones", 
+        descripcion: "2 House Burguer simple + papas incluidas",
+        imagen: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "4", 
+        nombre: "Hamburguesa Clásica", 
+        precio: 8500, 
+        categoria: "Hamburguesas", 
+        descripcion: "Medallón de carne, lechuga, tomate y queso cheddar.",
+        imagen: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "5", 
+        nombre: "Coca Cola 500ml", 
+        precio: 2500, 
+        categoria: "Bebidas", 
+        descripcion: "Gaseosa línea Coca-Cola.",
+        imagen: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" 
+    }
 ];
 
 // --- ENDPOINTS DE LA API ---

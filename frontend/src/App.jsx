@@ -58,17 +58,18 @@ function App() {
                 </section>
 
                 {/* FILTROS (Igual a tu Figma) */}
-                <div className="filtros" style={{ padding: '20px', display: 'flex', gap: '10px' }}>
-                    <button onClick={() => setFiltroActivo('Promociones')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Promociones' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Promociones' ? 'black' : '#888' }}>
+                                {/* FILTROS */}
+                <div className="filtros" style={{ padding: '20px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
+                    <button onClick={() => setFiltroActivo('Promociones')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Promociones' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Promociones' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
                         🍟 PROMOCIONES
                     </button>
-                    <button onClick={() => setFiltroActivo('Hamburguesas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Hamburguesas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Hamburguesas' ? 'black' : '#888' }}>
+                    <button onClick={() => setFiltroActivo('Hamburguesas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Hamburguesas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Hamburguesas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
                         🍔 MENÚ COMPLETO
                     </button>
-                    <button onClick={() => setFiltroActivo('Bebidas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Bebidas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Bebidas' ? 'black' : '#888' }}>
+                    <button onClick={() => setFiltroActivo('Bebidas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Bebidas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Bebidas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
                         🥤 BEBIDAS
                     </button>
-                    <button onClick={() => setFiltroActivo('Todos')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Todos' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Todos' ? 'black' : '#888' }}>
+                    <button onClick={() => setFiltroActivo('Todos')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Todos' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Todos' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
                         Ver Todo
                     </button>
                 </div>
