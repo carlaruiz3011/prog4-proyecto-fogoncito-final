@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Encabezado = () => {
+const Encabezado = ({ alHacerClicEnPedido }) => {
     return (
         <header style={{ borderBottom: 'none' }}>
             <div className="logo">
@@ -10,9 +10,9 @@ const Encabezado = () => {
                 </h1>
             </div>
             <nav>
-                <a href="#" className="btn-header" style={{ borderRadius: '20px', padding: '10px 20px', color: 'white', border: '1px solid #333' }}>
+                <button onClick={alHacerClicEnPedido} className="btn-header" style={{ borderRadius: '20px', padding: '10px 20px', color: 'white', border: '1px solid #333', backgroundColor: '#1a1a1a', cursor: 'pointer', fontWeight: 'bold' }}>
                     🛒 Mi pedido
-                </a>
+                </button>
             </nav>
         </header>
     );

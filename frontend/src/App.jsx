@@ -2,17 +2,20 @@ import React, { useState, useEffect } from 'react';
 import Encabezado from './components/Encabezado';
 import Pie from './components/Pie';
 import ListaProductos from './components/ListaProductos';
+import PantallaPedido from './components/PantallaPedido';
 
 const API_URL = 'http://localhost:3000/api/productos';
 
 function App() {
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState('');
+    const [filtroActivo, setFiltroActivo] = useState('Todos');
     const [cargando, setCargando] = useState(true);
     const [errorApi, setErrorApi] = useState(null);
 
-    // Filtro activo
-    const [filtroActivo, setFiltroActivo] = useState('Todos');
+    // NUEVOS ESTADOS
+    const [pantallaActual, setPantallaActual] = useState('menu'); // 'menu' o 'pedido'
+    const [carrito, setCarrito] = useState([]);
 
     useEffect(() => {
         const cargarProductos = async () => {
@@ -31,19 +34,29 @@ function App() {
         cargarProductos();
     }, []);
 
-    // Lógica de filtrado por botones y buscador
+    // Función para agregar al carrito
+    const agregarAlCarrito = (producto, opcion, precioFinal) => {
+        setCarrito([...carrito, { ...producto, opcion, precio: precioFinal, cantidad: 1 }]);
+        setPantallaActual('pedido'); // Te lleva automáticamente al pedido al agregar
+    };
+
     const productosFiltrados = productos.filter(p => {
         const coincideBusqueda = p.nombre.toLowerCase().includes(busqueda.toLowerCase());
         const coincideCategoria = filtroActivo === 'Todos' || p.categoria === filtroActivo;
         return coincideBusqueda && coincideCategoria;
     });
 
+    // Lógica para mostrar una u otra pantalla
+    if (pantallaActual === 'pedido') {
+        return <PantallaPedido carrito={carrito} volverAlMenu={() => setPantallaActual('menu')} />;
+    }
+
     return (
         <>
-            <Encabezado />
+            <Encabezado alHacerClicEnPedido={() => setPantallaActual('pedido')} />
             
             <main>
-                {/* HERO (Igual a tu Figma) */}
+                {/* HERO */}
                 <section style={{ textAlign: 'center', padding: '60px 20px 40px', background: 'radial-gradient(circle at center, #1a1005 0%, #0a0a0a 70%)' }}>
                     <div style={{ fontSize: '1.5rem', letterSpacing: '10px', marginBottom: '10px' }}>🔥 🔥 🔥</div>
                     <h1 style={{ fontFamily: 'var(--fuente-titulo)', fontSize: '5rem', background: 'linear-gradient(to right, #ef4444, #facc15)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '10px', lineHeight: '1' }}>
@@ -52,50 +65,36 @@ function App() {
                     <p style={{ fontFamily: 'var(--fuente-titulo)', color: '#ef4444', fontSize: '1.2rem', letterSpacing: '3px', marginBottom: '20px' }}>
                         HAMBURGUESERÍA ARTESANAL
                     </p>
-                    <p style={{ color: '#888', maxWidth: '600px', margin: '0 auto' }}>
-                        Elegí tu hamburguesa, personalizá tu pedido y nosotros lo preparamos con fuego.
-                    </p>
                 </section>
 
-                {/* FILTROS (Igual a tu Figma) */}
-                                {/* FILTROS */}
+                {/* FILTROS */}
                 <div className="filtros" style={{ padding: '20px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
-                    <button onClick={() => setFiltroActivo('Promociones')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Promociones' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Promociones' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
+                    <button onClick={() => setFiltroActivo('Promociones')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Promociones' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Promociones' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}>
                         🍟 PROMOCIONES
                     </button>
-                    <button onClick={() => setFiltroActivo('Hamburguesas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Hamburguesas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Hamburguesas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
+                    <button onClick={() => setFiltroActivo('Hamburguesas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Hamburguesas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Hamburguesas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}>
                         🍔 MENÚ COMPLETO
                     </button>
-                    <button onClick={() => setFiltroActivo('Bebidas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Bebidas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Bebidas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
+                    <button onClick={() => setFiltroActivo('Bebidas')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Bebidas' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Bebidas' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}>
                         🥤 BEBIDAS
                     </button>
-                    <button onClick={() => setFiltroActivo('Todos')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Todos' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Todos' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
+                    <button onClick={() => setFiltroActivo('Todos')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Todos' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Todos' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}>
                         Ver Todo
                     </button>
                 </div>
 
                 <section style={{ padding: '0 40px 60px', maxWidth: '1200px', margin: '0 auto' }}>
-                    
-                    {/* Buscador */}
                     <div className="campo" style={{ marginBottom: '30px', maxWidth: '400px' }}>
-                        <input 
-                            type="search" 
-                            placeholder="Buscar producto..." 
-                            value={busqueda}
-                            onChange={(e) => setBusqueda(e.target.value)}
-                            style={{ padding: '15px', borderRadius: '8px', backgroundColor: '#1a1a1a', border: '1px solid #333', color: 'white' }}
-                        />
+                        <input type="search" placeholder="Buscar producto..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)} style={{ padding: '15px', borderRadius: '8px', backgroundColor: '#1a1a1a', border: '1px solid #333', color: 'white', width: '100%' }} />
                     </div>
 
-                    {/* Listado */}
                     {cargando && <p style={{ textAlign: 'center', color: 'var(--amarillo)' }}>Cargando menú...</p>}
                     {errorApi && <p className="mensaje-error" style={{ display: 'block', textAlign: 'center' }}>{errorApi}</p>}
 
                     {!cargando && !errorApi && (
                         <ListaProductos 
                             productos={productosFiltrados} 
-                            alEliminar={() => {}} // Oculto para el cliente
-                            alEditar={() => {}}   // Oculto para el cliente
+                            alAgregar={agregarAlCarrito} 
                         />
                     )}
                 </section>
