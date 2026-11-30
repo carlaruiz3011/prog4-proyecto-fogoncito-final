@@ -49,22 +49,25 @@ function App() {
 
     // --- RENDERIZADO CONDICIONAL DE PANTALLAS ---
 
-    if (pantallaActual === 'pedido') {
+        if (pantallaActual === 'pedido') {
         return <PantallaPedido 
                     carrito={carrito} 
                     volverAlMenu={() => setPantallaActual('menu')} 
-                    irAlPago={(metodo) => {
+                    irAlPago={(metodo, nombre) => {
                         setMetodoEnvioElegido(metodo);
+                        setNombreCliente(nombre); // Guardamos el nombre
                         setPantallaActual('pago');
                     }} 
                 />;
     }
+        const [nombreCliente, setNombreCliente] = useState(''); 
 
-    if (pantallaActual === 'pago') {
+        if (pantallaActual === 'pago') {
         return <PantallaPago 
                     carrito={carrito} 
                     metodoEnvio={metodoEnvioElegido} 
                     volverAlPedido={() => setPantallaActual('pedido')} 
+                    nombreCliente={nombreCliente} 
                 />;
     }
 
