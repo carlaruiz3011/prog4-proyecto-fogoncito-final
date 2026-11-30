@@ -3,22 +3,24 @@ import Encabezado from './components/Encabezado';
 import Pie from './components/Pie';
 import ListaProductos from './components/ListaProductos';
 import PantallaPedido from './components/PantallaPedido';
-import PantallaPago from './components/PantallaPago'; // <-- NUEVO IMPORT
+import PantallaPago from './components/PantallaPago';
 
 const API_URL = 'http://localhost:3000/api/productos';
 
 function App() {
+    // 1. TODOS LOS ESTADOS VAN ACÁ ARRIBA (SIN EXCEPCIÓN)
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState('');
     const [filtroActivo, setFiltroActivo] = useState('Todos');
     const [cargando, setCargando] = useState(true);
     const [errorApi, setErrorApi] = useState(null);
 
-    // ESTADOS DE NAVEGACIÓN
-    const [pantallaActual, setPantallaActual] = useState('menu'); // 'menu', 'pedido' o 'pago'
+    const [pantallaActual, setPantallaActual] = useState('menu'); 
     const [carrito, setCarrito] = useState([]);
-    const [metodoEnvioElegido, setMetodoEnvioElegido] = useState('delivery'); // Para pasarlo a la pantalla de pago
+    const [metodoEnvioElegido, setMetodoEnvioElegido] = useState('delivery'); 
+    const [nombreCliente, setNombreCliente] = useState(''); 
 
+    // 2. EFECTOS
     useEffect(() => {
         const cargarProductos = async () => {
             try {
@@ -36,6 +38,7 @@ function App() {
         cargarProductos();
     }, []);
 
+    // 3. FUNCIONES
     const agregarAlCarrito = (producto, opcion, precioFinal) => {
         setCarrito([...carrito, { ...producto, opcion, precio: precioFinal, cantidad: 1 }]);
         setPantallaActual('pedido');
@@ -47,28 +50,30 @@ function App() {
         return coincideBusqueda && coincideCategoria;
     });
 
-    // --- RENDERIZADO CONDICIONAL DE PANTALLAS ---
-
-        if (pantallaActual === 'pedido') {
-        return <PantallaPedido 
-                    carrito={carrito} 
-                    volverAlMenu={() => setPantallaActual('menu')} 
-                    irAlPago={(metodo, nombre) => {
-                        setMetodoEnvioElegido(metodo);
-                        setNombreCliente(nombre); // Guardamos el nombre
-                        setPantallaActual('pago');
-                    }} 
-                />;
+    // 4. RENDERIZADO CONDICIONAL (¡Cuidado con el orden de los returns!)
+    if (pantallaActual === 'pedido') {
+        return (
+            <PantallaPedido 
+                carrito={carrito} 
+                volverAlMenu={() => setPantallaActual('menu')} 
+                irAlPago={(metodo, nombre) => {
+                    setMetodoEnvioElegido(metodo);
+                    setNombreCliente(nombre);
+                    setPantallaActual('pago');
+                }} 
+            />
+        );
     }
-        const [nombreCliente, setNombreCliente] = useState(''); 
 
-        if (pantallaActual === 'pago') {
-        return <PantallaPago 
-                    carrito={carrito} 
-                    metodoEnvio={metodoEnvioElegido} 
-                    volverAlPedido={() => setPantallaActual('pedido')} 
-                    nombreCliente={nombreCliente} 
-                />;
+    if (pantallaActual === 'pago') {
+        return (
+            <PantallaPago 
+                carrito={carrito} 
+                metodoEnvio={metodoEnvioElegido} 
+                volverAlPedido={() => setPantallaActual('pedido')} 
+                nombreCliente={nombreCliente}
+            />
+        );
     }
 
     // PANTALLA PRINCIPAL (MENÚ)
@@ -77,7 +82,6 @@ function App() {
             <Encabezado alHacerClicEnPedido={() => setPantallaActual('pedido')} />
             
             <main>
-                {/* HERO */}
                 <section style={{ textAlign: 'center', padding: '60px 20px 40px', background: 'radial-gradient(circle at center, #1a1005 0%, #0a0a0a 70%)' }}>
                     <div style={{ fontSize: '1.5rem', letterSpacing: '10px', marginBottom: '10px' }}>🔥 🔥 🔥</div>
                     <h1 style={{ fontFamily: 'var(--fuente-titulo)', fontSize: '5rem', background: 'linear-gradient(to right, #ef4444, #facc15)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '10px', lineHeight: '1' }}>
@@ -88,7 +92,6 @@ function App() {
                     </p>
                 </section>
 
-                {/* FILTROS */}
                 <div className="filtros" style={{ padding: '20px', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
                     <button onClick={() => setFiltroActivo('Promociones')} className="btn-filtro" style={{ backgroundColor: filtroActivo === 'Promociones' ? 'var(--naranja-fuego)' : '#1a1a1a', color: filtroActivo === 'Promociones' ? 'black' : '#888', border: 'none', padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', cursor: 'pointer' }}>
                         🍟 PROMOCIONES
