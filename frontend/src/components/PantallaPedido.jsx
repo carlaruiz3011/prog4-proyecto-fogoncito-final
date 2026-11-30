@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const PantallaPedido = ({ carrito, volverAlMenu }) => {
+const PantallaPedido = ({ carrito, volverAlMenu, IrAlPago }) => {
     const [metodoEnvio, setMetodoEnvio] = useState('delivery');
 
     // Calculamos totales
@@ -92,7 +92,9 @@ const PantallaPedido = ({ carrito, volverAlMenu }) => {
                 </div>
             </div>
 
-            <button style={{ width: '100%', background: 'linear-gradient(90deg, #ef4444 0%, #f97316 100%)', color: 'black', border: 'none', padding: '20px', borderRadius: '15px', fontSize: '1.2rem', fontWeight: 'bold', marginTop: '30px', cursor: 'pointer', fontFamily: 'var(--fuente-titulo)', letterSpacing: '1px' }}>
+                        <button 
+                onClick={() => irAlPago(metodoEnvio)}
+                style={{ width: '100%', background: 'linear-gradient(90deg, #ef4444 0%, #f97316 100%)', color: 'black', border: 'none', padding: '20px', borderRadius: '15px', fontSize: '1.2rem', fontWeight: 'bold', marginTop: '30px', cursor: 'pointer', fontFamily: 'var(--fuente-titulo)', letterSpacing: '1px' }}>
                 CONFIRMAR PEDIDO
             </button>
 

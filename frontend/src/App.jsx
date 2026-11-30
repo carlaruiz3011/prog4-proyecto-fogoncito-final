@@ -3,6 +3,7 @@ import Encabezado from './components/Encabezado';
 import Pie from './components/Pie';
 import ListaProductos from './components/ListaProductos';
 import PantallaPedido from './components/PantallaPedido';
+import PantallaPago from './components/PantallaPago'; // <-- NUEVO IMPORT
 
 const API_URL = 'http://localhost:3000/api/productos';
 
@@ -13,9 +14,10 @@ function App() {
     const [cargando, setCargando] = useState(true);
     const [errorApi, setErrorApi] = useState(null);
 
-    // NUEVOS ESTADOS
-    const [pantallaActual, setPantallaActual] = useState('menu'); // 'menu' o 'pedido'
+    // ESTADOS DE NAVEGACIÓN
+    const [pantallaActual, setPantallaActual] = useState('menu'); // 'menu', 'pedido' o 'pago'
     const [carrito, setCarrito] = useState([]);
+    const [metodoEnvioElegido, setMetodoEnvioElegido] = useState('delivery'); // Para pasarlo a la pantalla de pago
 
     useEffect(() => {
         const cargarProductos = async () => {
@@ -34,10 +36,9 @@ function App() {
         cargarProductos();
     }, []);
 
-    // Función para agregar al carrito
     const agregarAlCarrito = (producto, opcion, precioFinal) => {
         setCarrito([...carrito, { ...producto, opcion, precio: precioFinal, cantidad: 1 }]);
-        setPantallaActual('pedido'); // Te lleva automáticamente al pedido al agregar
+        setPantallaActual('pedido');
     };
 
     const productosFiltrados = productos.filter(p => {
@@ -46,11 +47,28 @@ function App() {
         return coincideBusqueda && coincideCategoria;
     });
 
-    // Lógica para mostrar una u otra pantalla
+    // --- RENDERIZADO CONDICIONAL DE PANTALLAS ---
+
     if (pantallaActual === 'pedido') {
-        return <PantallaPedido carrito={carrito} volverAlMenu={() => setPantallaActual('menu')} />;
+        return <PantallaPedido 
+                    carrito={carrito} 
+                    volverAlMenu={() => setPantallaActual('menu')} 
+                    irAlPago={(metodo) => {
+                        setMetodoEnvioElegido(metodo);
+                        setPantallaActual('pago');
+                    }} 
+                />;
     }
 
+    if (pantallaActual === 'pago') {
+        return <PantallaPago 
+                    carrito={carrito} 
+                    metodoEnvio={metodoEnvioElegido} 
+                    volverAlPedido={() => setPantallaActual('pedido')} 
+                />;
+    }
+
+    // PANTALLA PRINCIPAL (MENÚ)
     return (
         <>
             <Encabezado alHacerClicEnPedido={() => setPantallaActual('pedido')} />
