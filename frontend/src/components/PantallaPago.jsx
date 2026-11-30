@@ -1,31 +1,27 @@
 import React, { useState } from 'react';
 
-// Recibimos el nombreCompleto que viene desde PantallaPedido
 const PantallaPago = ({ carrito, metodoEnvio, volverAlPedido, nombreCliente }) => {
+    // 1. TODOS LOS HOOKS VAN ACÁ ARRIBA, JUNTOS Y EN ORDEN
     const [metodoPago, setMetodoPago] = useState('transferencia');
-    
-    // Estados para la dirección y el error
     const [direccion, setDireccion] = useState('');
     const [error, setError] = useState('');
-    const [pedidoExitoso, setPedidoExitoso] = useState(false);
+    const [pedidoExitoso, setPedidoExitoso] = useState(false); // <-- ESTE ERA EL QUE FALTABA
 
     const subtotal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
     const costoEnvio = metodoEnvio === 'delivery' ? 1500 : 0;
     const total = subtotal + costoEnvio;
 
-    // Validación final antes de pagar
     const manejarPagoFinal = () => {
-        // Si es delivery y no hay dirección, mostramos error
         if (metodoEnvio === 'delivery' && direccion.trim() === '') {
             setError('Por favor, ingresá tu dirección de entrega para continuar.');
             return;
         }
 
         setError('');
-        setPedidoExitoso(true); // Mostramos pantalla de éxito
+        setPedidoExitoso(true);
     };
 
-    // Si el pedido se completó, mostramos un mensaje de éxito
+    // 2. ACÁ RECIÉN HACEMOS EL RETURN CONDICIONAL
     if (pedidoExitoso) {
         return (
             <div style={{ padding: '100px 40px', maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
@@ -35,12 +31,13 @@ const PantallaPago = ({ carrito, metodoEnvio, volverAlPedido, nombreCliente }) =
                     Gracias {nombreCliente}. Tu pedido está siendo preparado con fuego.
                 </p>
                 <button onClick={volverAlPedido} style={{ backgroundColor: '#222', color: 'white', border: '1px solid #333', padding: '15px 30px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' }}>
-                    Volver al inicio
+                    Volver al carrito
                 </button>
             </div>
         );
     }
 
+    // 3. EL RESTO DEL RENDER NORMAL
     return (
         <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto' }}>
             
@@ -57,10 +54,8 @@ const PantallaPago = ({ carrito, metodoEnvio, volverAlPedido, nombreCliente }) =
             <h1 style={{ fontFamily: 'var(--fuente-titulo)', fontSize: '3rem', marginBottom: '5px' }}>Método de pago</h1>
             <p style={{ color: '#888', marginBottom: '40px' }}>Pedido de {nombreCliente}</p>
 
-            {/* Mensaje de error si falta la dirección */}
             {error && <div className="mensaje-error" style={{ display: 'block', marginBottom: '20px' }}>{error}</div>}
 
-            {/* Si el método de envío es Delivery, pedimos la dirección (Obligatoria) */}
             {metodoEnvio === 'delivery' && (
                 <div style={{ marginBottom: '40px' }}>
                     <h3 style={{ fontFamily: 'var(--fuente-titulo)', color: 'var(--naranja-fuego)', fontSize: '1.8rem', marginBottom: '20px' }}>🛵 Dirección de entrega *</h3>
@@ -74,7 +69,6 @@ const PantallaPago = ({ carrito, metodoEnvio, volverAlPedido, nombreCliente }) =
                 </div>
             )}
 
-            {/* ... el resto de los métodos de pago queda igual ... */}
             <h3 style={{ fontFamily: 'var(--fuente-titulo)', color: 'var(--naranja-fuego)', fontSize: '1.8rem', marginBottom: '20px' }}>¿Cómo querés pagar?</h3>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginBottom: '40px' }}>

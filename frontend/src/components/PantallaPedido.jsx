@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 
 const PantallaPedido = ({ carrito, volverAlMenu, irAlPago }) => {
     const [metodoEnvio, setMetodoEnvio] = useState('delivery');
-    
-    // Estados para los inputs y errores
     const [nombre, setNombre] = useState('');
     const [apellido, setApellido] = useState('');
     const [error, setError] = useState('');
@@ -12,11 +10,10 @@ const PantallaPedido = ({ carrito, volverAlMenu, irAlPago }) => {
     const costoEnvio = metodoEnvio === 'delivery' ? 1500 : 0;
     const total = subtotal + costoEnvio;
 
-    // Función al tocar "CONFIRMAR PEDIDO"
     const manejarConfirmacion = () => {
         if (nombre.trim() === '' || apellido.trim() === '') {
             setError('Por favor, completá tu nombre y apellido para continuar.');
-            return; // Frena la ejecución acá
+            return;
         }
         
         if (carrito.length === 0) {
@@ -24,8 +21,8 @@ const PantallaPedido = ({ carrito, volverAlMenu, irAlPago }) => {
             return;
         }
 
-        setError(''); // Limpiamos errores
-        irAlPago(metodoEnvio, `${nombre} ${apellido}`); // Pasamos el nombre completo al pago
+        setError('');
+        irAlPago(metodoEnvio, `${nombre} ${apellido}`);
     };
 
     return (
@@ -68,7 +65,6 @@ const PantallaPedido = ({ carrito, volverAlMenu, irAlPago }) => {
 
             <h3 style={{ fontFamily: 'var(--fuente-titulo)', color: 'var(--naranja-fuego)', fontSize: '1.8rem', marginTop: '40px' }}>¿Quién hace el pedido?</h3>
             
-            {/* Mensaje de error si falta llenar algo */}
             {error && <div className="mensaje-error" style={{ display: 'block', marginBottom: '20px' }}>{error}</div>}
 
             <div style={{ display: 'flex', gap: '20px', marginBottom: '40px' }}>
