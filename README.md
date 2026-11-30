@@ -35,11 +35,21 @@ La aplicación se abrirá en http://localhost:5173.
 | PUT | /api/productos/:id | Modifica un producto existente | 200 OK / 404 / 400 |
 | DELETE | /api/productos/:id | Elimina un producto | 204 No Content / 404 |
 
-## Capturas del proyecto
+## 📸 Capturas del proyecto
 
 ### Vistas de la aplicación (Escritorio y Móvil)
 ![Vista Escritorio](capturas/desktop.png)
 ![Vista Móvil](capturas/mobile.png)
+
+### Flujo de compra y validaciones
+**Carrito con validación:**
+![Carrito](capturas/pantalla-pedido.png)
+
+**Método de pago (Transferencia):**
+![Pago](capturas/pantalla-pago.png)
+
+**Mensaje de error por campos vacíos:**
+![Error de validación](capturas/error-validacion.png)
 
 ### Pruebas de la API y validaciones
 ![Prueba API GET](capturas/prueba-get.png)
