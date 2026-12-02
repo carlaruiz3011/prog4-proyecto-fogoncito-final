@@ -50,8 +50,8 @@ let productos = [
         categoria: "Bebidas", 
         descripcion: "Gaseosa línea Coca-Cola.",
         imagen: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" 
-    }
-        { 
+    },
+    { 
         id: "6", 
         nombre: "La Picante Fogonera", 
         precio: 9500, 
