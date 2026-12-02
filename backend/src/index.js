@@ -51,6 +51,30 @@ let productos = [
         descripcion: "Gaseosa línea Coca-Cola.",
         imagen: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" 
     }
+        { 
+        id: "6", 
+        nombre: "La Picante Fogonera", 
+        precio: 9500, 
+        categoria: "Hamburguesas", 
+        descripcion: "Medallón de carne, queso cheddar, jalapeños, salsa picante y cebolla crispy.",
+        imagen: "https://images.unsplash.com/photo-1594212699903-ec8a3ec50c3f?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "7", 
+        nombre: "Fogon Bacon Burger", 
+        precio: 10500, 
+        categoria: "Hamburguesas", 
+        descripcion: "Doble medallón, doble cheddar, mucha panceta crocante y salsa barbacoa.",
+        imagen: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" 
+    },
+    { 
+        id: "8", 
+        nombre: "Veggie Fogon", 
+        precio: 8800, 
+        categoria: "Hamburguesas", 
+        descripcion: "Medallón de garbanzo y espinaca, queso vegano, tomate y rúcula.",
+        imagen: "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=500&q=80" 
+    }
 ];
 
 // --- ENDPOINTS DE LA API ---
