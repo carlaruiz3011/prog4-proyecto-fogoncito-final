@@ -74,7 +74,24 @@ let productos = [
         categoria: "Hamburguesas", 
         descripcion: "Medallón de garbanzo y espinaca, queso vegano, tomate y rúcula.",
         imagen: "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=500&q=80" 
-    }
+    },
+    {
+        id: "9",
+        nombre: "Coca-Cola 1.5l",
+        precio: 6500,
+        categoria: "Bebidas",
+        descripcion: "Gaseosa línea Coca-Cola.",
+        imagen: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=500&q=80"
+    },
+    { 
+        id: "10",
+        nombre: "Lata de cerveza",
+        precio: 3500,
+        categoria: "Bebidas",
+        descripcion: "Cerveza línea Corona.",
+        imagen: "https://images.unsplash.com/photo-1554866529-6a79758b9377?auto=format&fit=crop&w=500&q=80"
+    },
+    
 ];
 
 // --- ENDPOINTS DE LA API ---
