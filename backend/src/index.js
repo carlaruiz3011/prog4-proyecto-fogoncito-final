@@ -89,7 +89,7 @@ let productos = [
         precio: 3500,
         categoria: "Bebidas",
         descripcion: "Cerveza línea Corona.",
-        imagen: "https://images.unsplash.com/photo-1554866529-6a79758b9377?auto=format&fit=crop&w=500&q=80"
+        imagen: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=500&q=80"
     },
 
 ];
