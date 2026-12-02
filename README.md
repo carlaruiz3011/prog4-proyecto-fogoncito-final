@@ -35,26 +35,26 @@ La aplicación se abrirá en http://localhost:5173.
 | PUT | /api/productos/:id | Modifica un producto existente | 200 OK / 404 / 400 |
 | DELETE | /api/productos/:id | Elimina un producto | 204 No Content / 404 |
 
-## 📸 Capturas del proyecto
+## Capturas del proyecto
 
 ### Vistas de la aplicación (Escritorio y Móvil)
-![Vista Escritorio](capturas/desktop.png)
-![Vista Móvil](capturas/mobile.png)
+![Vista Escritorio](Capturas/desktop.png)
+![Vista Móvil](Capturas/mobile.png)
 
 ### Flujo de compra y validaciones
 **Carrito con validación:**
-![Carrito](capturas/pantalla-pedido.png)
+![Carrito](Capturas/pantalla-pedido.png)
 
 **Método de pago (Transferencia):**
-![Pago](capturas/pantalla-pago.png)
+![Pago](Capturas/pantalla-pago.png)
 
 **Mensaje de error por campos vacíos:**
-![Error de validación](capturas/error-validacion.png)
+![Error de validación](Capturas/error-validacion.png)
 
 ### Pruebas de la API y validaciones
-![Prueba API GET](capturas/prueba-get.png)
-![Prueba API POST Error](capturas/prueba-error-400.png)
-![Error de conexión Frontend](capturas/error-conexion.png)
+![Prueba API GET](Capturas/prueba-get.png)
+![Prueba API POST Error](Capturas/prueba-error-400.png)
+![Error de conexión Frontend](Capturas/error-conexion.png)
 
 ## Enlaces de interés
 *   **Prototipo en Figma:** https://www.figma.com/make/rL2oorWQy6fACpa2lGnbED/Hamburgueseria-Fogoncito-Website?t=JbWAbaBGyLuM4laX-1
