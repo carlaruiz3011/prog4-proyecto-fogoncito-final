@@ -81,7 +81,7 @@ let productos = [
         precio: 6500,
         categoria: "Bebidas",
         descripcion: "Gaseosa línea Coca-Cola.",
-        imagen: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=500&q=80"
+        imagen: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80"
     },
     { 
         id: "10",
@@ -91,7 +91,7 @@ let productos = [
         descripcion: "Cerveza línea Corona.",
         imagen: "https://images.unsplash.com/photo-1554866529-6a79758b9377?auto=format&fit=crop&w=500&q=80"
     },
-    
+
 ];
 
 // --- ENDPOINTS DE LA API ---
