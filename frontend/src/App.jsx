@@ -8,7 +8,6 @@ import PantallaPago from './components/PantallaPago';
 const API_URL = 'http://localhost:3000/api/productos';
 
 function App() {
-    // 1. TODOS LOS ESTADOS VAN ACÁ ARRIBA (SIN EXCEPCIÓN)
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState('');
     const [filtroActivo, setFiltroActivo] = useState('Todos');
@@ -20,7 +19,6 @@ function App() {
     const [metodoEnvioElegido, setMetodoEnvioElegido] = useState('delivery'); 
     const [nombreCliente, setNombreCliente] = useState(''); 
 
-    // 2. EFECTOS
     useEffect(() => {
         const cargarProductos = async () => {
             try {
@@ -38,11 +36,15 @@ function App() {
         cargarProductos();
     }, []);
 
-    // 3. FUNCIONES
+    // 1. AGREGA AL CARRITO SIN REDIRIGIR
     const agregarAlCarrito = (producto, opcion, precioFinal) => {
         setCarrito([...carrito, { ...producto, opcion, precio: precioFinal, cantidad: 1 }]);
-        setPantallaActual('pedido');
+        // ¡Ojo! Saqué la línea que te mandaba a la pantalla de pedido.
     };
+
+    // 2. CALCULAMOS EL TOTAL Y LA CANTIDAD PARA LA BARRA FLOTANTE
+    const cantidadTotalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+    const totalCarrito = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
 
     const productosFiltrados = productos.filter(p => {
         const coincideBusqueda = p.nombre.toLowerCase().includes(busqueda.toLowerCase());
@@ -50,7 +52,6 @@ function App() {
         return coincideBusqueda && coincideCategoria;
     });
 
-    // 4. RENDERIZADO CONDICIONAL (¡Cuidado con el orden de los returns!)
     if (pantallaActual === 'pedido') {
         return (
             <PantallaPedido 
@@ -76,12 +77,15 @@ function App() {
         );
     }
 
-    // PANTALLA PRINCIPAL (MENÚ)
     return (
         <>
-            <Encabezado alHacerClicEnPedido={() => setPantallaActual('pedido')} />
+            {/* Le pasamos la cantidad de items al encabezado */}
+            <Encabezado 
+                alHacerClicEnPedido={() => setPantallaActual('pedido')} 
+                cantidadItems={cantidadTotalItems}
+            />
             
-            <main>
+            <main style={{ paddingBottom: cantidadTotalItems > 0 ? '100px' : '0' }}>
                 <section style={{ textAlign: 'center', padding: '60px 20px 40px', background: 'radial-gradient(circle at center, #1a1005 0%, #0a0a0a 70%)' }}>
                     <div style={{ fontSize: '1.5rem', letterSpacing: '10px', marginBottom: '10px' }}>🔥 🔥 🔥</div>
                     <h1 style={{ fontFamily: 'var(--fuente-titulo)', fontSize: '5rem', background: 'linear-gradient(to right, #ef4444, #facc15)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '10px', lineHeight: '1' }}>
@@ -123,6 +127,35 @@ function App() {
                     )}
                 </section>
             </main>
+
+            {/* 3. LA BARRA FLOTANTE (Solo aparece si hay items en el carrito) */}
+            {cantidadTotalItems > 0 && (
+                <div style={{
+                    position: 'fixed',
+                    bottom: '20px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: '90%',
+                    maxWidth: '800px',
+                    background: 'linear-gradient(90deg, #ef4444 0%, #f97316 100%)',
+                    color: 'black',
+                    padding: '15px 25px',
+                    borderRadius: '15px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontWeight: 'bold',
+                    fontFamily: 'var(--fuente-titulo)',
+                    fontSize: '1.2rem',
+                    cursor: 'pointer',
+                    boxShadow: '0 10px 25px rgba(249, 115, 22, 0.3)',
+                    zIndex: 1000
+                }} onClick={() => setPantallaActual('pedido')}>
+                    <span>VER PEDIDO ({cantidadTotalItems} {cantidadTotalItems === 1 ? 'item' : 'items'})</span>
+                    <span>${totalCarrito.toLocaleString('es-AR')}</span>
+                </div>
+            )}
+
             <Pie />
         </>
     );
